@@ -1,0 +1,13 @@
+# build output
+bin/
+obj/
+*.user
+.vs/
+.idea/
+*.swp
+
+# local game path (see docs/BUILDING.md)
+GameDir.user.props
+
+# release staging
+dist/
