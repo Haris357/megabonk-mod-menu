@@ -469,13 +469,14 @@ namespace MegabonkModMenu.UI
                 ("PLAYER", Icon("CharacterData", "Fox")),
                 ("STATS", Icon("TomeData", "Damage")),
                 ("WORLD", Icon("MapData", "Forest")),
+                ("UNLOCKS", Icon("HatData", "CrownHat", "Crown")),
                 ("SETTINGS", Icon("ShopItemData", "Toggler", "Refresh")),
             };
-            float tw = (W - Pad * 2 - 3 * 14) / 4f;
+            float tw = (W - Pad * 2 - (tabs.Length - 1) * 14) / tabs.Length;
             for (int i = 0; i < tabs.Length; i++)
             {
                 int idx = i;
-                tabButtons.Add(Btn(window, tabs[i].name, Pad + i * (tw + 14), 100, tw, 58, () => SelectTab(idx), 28, tabs[i].icon));
+                tabButtons.Add(Btn(window, tabs[i].name, Pad + i * (tw + 14), 100, tw, 58, () => SelectTab(idx), 24, tabs[i].icon));
             }
 
             for (int i = 0; i < tabs.Length; i++)
@@ -486,7 +487,8 @@ namespace MegabonkModMenu.UI
             BuildPlayer(pages[0].transform);
             BuildStats(pages[1].transform);
             BuildWorld(pages[2].transform);
-            BuildSettings(pages[3].transform);
+            BuildUnlocks(pages[3].transform);
+            BuildSettings(pages[4].transform);
 
             statusText = Txt(window, "F1 / Insert to close", Pad, H - 60, W - Pad * 2, 40, 24, S.Muted, TextAlignmentOptions.Center);
 
@@ -642,6 +644,50 @@ namespace MegabonkModMenu.UI
             ButtonRow(p, y, (Inline("skull") + "KILL ALL ENEMIES", null, () => InRun("kill all", KillAll)));
         }
 
+        static void Unlock(Unlocks.What what)
+        {
+            if (!Unlocks.Ready()) { SetStatus("Your save isn't loaded yet. Wait for the main menu.", S.Off); return; }
+            SetStatus(Inline("unlock") + Unlocks.Unlock(what), S.On);
+        }
+
+        static void BuildUnlocks(Transform p)
+        {
+            float w = W - Pad * 2;
+            float y = Section(p, "UNLOCK", 0, "unlock");
+            var all = Btn(p, Inline("unlock") + "UNLOCK EVERYTHING", 0, y, w, 64, () => Unlock(Unlocks.What.All), 32);
+            SetButtonColors(Comp<Button>(all.img), Color.Lerp(S.ButtonColor, S.TitleColor, 0.55f));
+            y += 78;
+
+            ButtonRow(p, y,
+                ("HEROES & SKINS", Icon("CharacterData", "Megachad"), () => Unlock(Unlocks.What.Heroes)),
+                ("WEAPONS, TOMES & ITEMS", Icon("WeaponData", "Sword", "HeroSword"), () => Unlock(Unlocks.What.Gear)),
+                ("HATS", Icon("HatData", "WizardHat"), () => Unlock(Unlocks.What.Hats)));
+            y += 66;
+            ButtonRow(p, y,
+                ("ACHIEVEMENTS", Icon("ShopItemData", "Weapons"), () => Unlock(Unlocks.What.Achievements)),
+                ("MAX SHOP UPGRADES", Icon("ShopItemData", "Tomes"), () => Unlock(Unlocks.What.Shop)),
+                ("MAX HERO XP", Icon("TomeData", "Xp"), () => Unlock(Unlocks.What.HeroXp)));
+            y += 76;
+
+            y = Section(p, "SILVER", y, "silver");
+            ButtonRow(p, y,
+                (Inline("silver") + "+10,000", null, () => { if (Unlocks.Ready()) { Unlocks.AddSilver(10000); SetStatus(Inline("check") + "+10,000 silver, saved", S.On); } }),
+                (Inline("silver") + "+1,000,000", null, () => { if (Unlocks.Ready()) { Unlocks.AddSilver(1000000); SetStatus(Inline("check") + "+1,000,000 silver, saved", S.On); } }),
+                (Inline("silver") + "+99,999,999", null, () => { if (Unlocks.Ready()) { Unlocks.AddSilver(99999999); SetStatus(Inline("check") + "+99,999,999 silver, saved", S.On); } }));
+            y += 76;
+
+            y = Section(p, "YOUR SAVE", y);
+            var info = Txt(p, "", 0, y, w - 330, 54, 21, S.Muted);
+            var restore = Btn(p, "RESTORE BACKUP", w - 316, y, 316, 54, () => SetStatus(Unlocks.Restore(), S.On), 24);
+            refreshers.Add(() =>
+            {
+                bool has = Unlocks.HasBackup();
+                info.text = has
+                    ? Inline("check") + "Your save from before the first unlock is backed up."
+                    : "Your save is backed up automatically before the first unlock.";
+                restore.img.gameObject.SetActive(has);
+            });
+        }
         static void BuildSettings(Transform p)
         {
             float y = Section(p, "MENU", 0);

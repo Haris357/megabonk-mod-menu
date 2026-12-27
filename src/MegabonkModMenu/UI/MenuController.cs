@@ -44,6 +44,7 @@ namespace MegabonkModMenu.UI
                 Time.timeScale = GameSpeed;
             }
 
+            MainMenuButton.Update();
             GameStyleMenu.Animate();
             if (open) GameStyleMenu.Refresh();
 
