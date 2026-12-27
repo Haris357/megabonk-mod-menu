@@ -8,6 +8,27 @@ Press **F1** (or **Insert**) to open it, or click **MOD MENU** on the game's mai
 > Unofficial fan mod. Not affiliated with or endorsed by the developer of Megabonk.
 > Runs played with the mod installed are **never uploaded to the online leaderboards** (see [Leaderboards](#leaderboards)).
 
+![The MOD MENU button on the main menu](docs/images/main-menu-button.jpg)
+
+---
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Player tab](docs/images/menu-player.jpg) | ![Stats tab](docs/images/menu-stats.jpg) |
+| **Player:** god mode, rerolls, gold, levels, silver | **Stats:** multiply or boost 24 stats |
+| ![World tab](docs/images/menu-world.jpg) | ![Settings tab](docs/images/menu-settings.jpg) |
+| **World:** game speed, freeze or kill enemies | **Settings:** pause while open, info |
+
+After one click on **Unlock everything**, the game's own Unlocks screen shows everything unlocked:
+
+| | |
+|---|---|
+| ![All characters unlocked](docs/images/unlocked-characters.jpg) | ![All weapons unlocked](docs/images/unlocked-weapons.jpg) |
+| ![All tomes unlocked](docs/images/unlocked-tomes.jpg) | ![All items unlocked](docs/images/unlocked-items.jpg) |
+| ![All hats unlocked](docs/images/unlocked-hats.jpg) | ![Character selection with every hero](docs/images/character-select.jpg) |
+
 ---
 
 ## Features
