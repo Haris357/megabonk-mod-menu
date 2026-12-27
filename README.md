@@ -3,7 +3,7 @@
 An in-game mod menu for **Megabonk**, built as a [BepInEx](https://github.com/BepInEx/BepInEx) IL2CPP plugin.
 It is drawn with the game's own fonts, window frames, buttons, icons and sounds, so it looks like part of the game.
 
-Press **F1** (or **Insert**) in game to open it.
+Press **F1** (or **Insert**) to open it, or click **MOD MENU** on the game's main menu.
 
 > Unofficial fan mod. Not affiliated with or endorsed by the developer of Megabonk.
 > Runs played with the mod installed are **never uploaded to the online leaderboards** (see [Leaderboards](#leaderboards)).
@@ -14,10 +14,11 @@ Press **F1** (or **Insert**) in game to open it.
 
 | Tab | What you can do |
 |---|---|
-| **Player** | God mode Â· infinite refreshes, skips and banishes Â· add gold Â· add levels / XP Â· add silver Â· full heal |
-| **Stats** | Multiply or boost 24 stats: damage, attack speed, move speed, size, pickup range, gold/XP/silver gain, crit, lifesteal, max HP, regen, jump height, extra projectiles, bounces and jumps, plus enemy amount, HP, speed and damage Â· presets (One-Punch, Speed Demon) Â· reset |
-| **World** | Game speed Â· freeze all enemies Â· kill all enemies |
-| **Settings** | Pause the game while the menu is open (on by default) Â· info |
+| **Player** | God mode · infinite refreshes, skips and banishes · add gold · add levels / XP · add silver · full heal |
+| **Stats** | Multiply or boost 24 stats: damage, attack speed, move speed, size, pickup range, gold/XP/silver gain, crit, lifesteal, max HP, regen, jump height, extra projectiles, bounces and jumps, plus enemy amount, HP, speed and damage · presets (One-Punch, Speed Demon) · reset |
+| **World** | Game speed · freeze all enemies · kill all enemies |
+| **Unlocks** | Unlock everything in one click, or pick: heroes and skins · weapons, tomes and items · hats · achievements · max shop upgrades · max hero XP · add silver · restore your save from the automatic backup. Works from the main menu, no run needed |
+| **Settings** | Pause the game while the menu is open (on by default) · info |
 
 The menu also:
 
@@ -35,7 +36,7 @@ Full details: [docs/FEATURES.md](docs/FEATURES.md)
 2. Start Megabonk once and wait for the main menu (BepInEx sets itself up on the first launch), then close it.
 3. Download `MegabonkModMenu-x.y.z.zip` from [Releases](../../releases) and extract it into the Megabonk folder, so you get
    `Megabonk\BepInEx\plugins\MegabonkModMenu\MegabonkModMenu.dll`.
-4. Start the game, start a run, press **F1**.
+4. Start the game and click **MOD MENU** on the main menu, or press **F1** at any time.
 
 Step-by-step guide, mod-manager install, updating and uninstalling: **[docs/INSTALL.md](docs/INSTALL.md)**
 
@@ -75,15 +76,17 @@ The build copies the plugin straight into the game's `BepInEx\plugins` folder. M
 
 ```
 src/MegabonkModMenu/
-â”œâ”€ Plugin.cs                BepInEx entry point
-â”œâ”€ Core/
-â”‚  â”œâ”€ Cheats.cs             all menu settings (god mode, stat multipliers, ...)
-â”‚  â”œâ”€ GameHooks.cs          Harmony hooks: damage, leaderboards, stat getters
-â”‚  â”œâ”€ Game.cs               actions on the current run (gold, XP, heal, enemies)
-â”‚  â””â”€ Reflect.cs            find/call game code by name
-â””â”€ UI/
-   â”œâ”€ MenuController.cs     hotkey, open/close, pause, cursor, cheat tick
-   â””â”€ GameStyleMenu.cs      the menu, built from the game's own UI assets
+├─ Plugin.cs                BepInEx entry point
+├─ Core/
+│  ├─ Cheats.cs             all menu settings (god mode, stat multipliers, ...)
+│  ├─ GameHooks.cs          Harmony hooks: damage, leaderboards, stat getters
+│  ├─ Game.cs               actions on the current run (gold, XP, heal, enemies)
+│  ├─ Unlocks.cs            unlocks, silver, save backup and restore
+│  └─ Reflect.cs            find/call game code by name
+└─ UI/
+   ├─ MenuController.cs     hotkey, open/close, pause, cursor, cheat tick
+   ├─ MainMenuButton.cs     the MOD MENU button on the game's main menu
+   └─ GameStyleMenu.cs      the menu, built from the game's own UI assets
 ```
 
 ## License

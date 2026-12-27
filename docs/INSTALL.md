@@ -57,7 +57,7 @@ Megabonk\BepInEx\plugins\MegabonkModMenu\MegabonkModMenu.dll
 
 ### 5. Play
 
-Start the game, start a run and press **F1** (or **Insert**).
+Start the game and click **MOD MENU** on the main menu, or press **F1** (or **Insert**) at any time.
 
 ---
 
@@ -68,7 +68,7 @@ Start the game, start a run and press **F1** (or **Insert**).
 3. Start the game once through the mod manager (**Start modded**), wait for the main menu, close it.
 4. In the mod manager: **Settings** → **Browse profile folder**. Extract the mod menu zip there, so the dll lands in
    `BepInEx\plugins\MegabonkModMenu\`.
-5. Start modded, press **F1** in a run.
+5. Start modded, click **MOD MENU** on the main menu or press **F1**.
 
 ---
 

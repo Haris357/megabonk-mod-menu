@@ -13,7 +13,7 @@ namespace MegabonkModMenu
     {
         public const string Guid = "com.haris357.megabonkmodmenu";
         public const string Name = "Megabonk Mod Menu";
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
 
         internal static ManualLogSource Logger;
         internal static Harmony Harmony;

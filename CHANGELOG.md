@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- New **Unlocks** tab: unlock everything in one click, or heroes and skins, weapons/tomes/items, hats, achievements, max shop upgrades and max hero XP; add silver. Works from the main menu, no run needed
+- Your save is backed up automatically before the first unlock, with a Restore backup button
+- New **MOD MENU** button on the game's main menu
+
 ## 1.0.0
 
 First release.
